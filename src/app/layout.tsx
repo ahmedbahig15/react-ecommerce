@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "./_components/Navbar/Navbar";
+import '../../node_modules/@fortawesome/fontawesome-free/css/all.min.css'
+import { Toaster } from "@/components/ui/sonner";
+import MyProvider from "@/myProvider/MyProvider";
+import CartProvider from "@/Context/Cart.Context";
+import { ThemeProvider } from "next-themes";
+
+
+
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,13 +32,28 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html suppressHydrationWarning lang="en">
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+
+      <ThemeProvider attribute={'class'} defaultTheme="light">
+
+        
+        <MyProvider>
+
+        <CartProvider>
+
+       <Toaster />
+       <Navbar />
+       {children}
+     </CartProvider>
+
+        </MyProvider>
+      </ThemeProvider>
+          
+        
       </body>
     </html>
-  );
+  )
 }
